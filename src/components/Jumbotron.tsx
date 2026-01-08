@@ -24,7 +24,7 @@ const Jumbotron = () => {
           <div className="order-2 flex flex-col justify-center gap-6 md:order-1">
             <h1 className="text-4xl font-extrabold tracking-tight md:text-6xl">
               I'M ZAENAL <br />
-              ARIFIN.
+              ARIFIN
             </h1>
 
             <p className="max-w-xl font-mono text-base leading-relaxed text-white/70">

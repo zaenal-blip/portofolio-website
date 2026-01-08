@@ -1,64 +1,87 @@
-import { HiMenu } from "react-icons/hi";
-import { FaInstagram } from "react-icons/fa";
-import { FaWhatsapp } from "react-icons/fa";
+import { useState } from "react";
+import { HiMenu, HiX } from "react-icons/hi";
+import { FaInstagram, FaWhatsapp } from "react-icons/fa";
 
 const Navbar = () => {
+  const [open, setOpen] = useState(false);
+
+  const links = [
+    { name: "Home", href: "#home" },
+    { name: "Case Studies", href: "#case-studies" },
+    { name: "About Me", href: "#about-me" },
+    { name: "Experience", href: "#experience" },
+    { name: "Get In Touch", href: "#get-in-touch" },
+  ];
+
   return (
-    <header className="sticky top-0 z-[30] bg-black">
-      {/* DESKTOP */}
+    <header className="sticky top-0 z-30 bg-black/70 backdrop-blur border-b border-white/5">
+      {/* ===== DESKTOP ===== */}
       <div className="container mx-auto hidden items-center justify-between gap-5 py-4 md:flex">
         {/* BRAND */}
-        <div className="font-bold tracking-[2px] text-white">My Portofolio</div>
+        <div className="font-bold tracking-[2px] text-white">
+          My Portfolio
+        </div>
 
         {/* NAV LINKS */}
         <nav className="flex items-center gap-7">
-          <a
-            href="#home"
-            className="p-2 font-mono text-[14px] text-white/65 transition hover:text-white"
-          >
-            Home
-          </a>
-          <a
-            href="#case-studies"
-            className="p-2 font-mono text-[14px] text-white/65 transition hover:text-white"
-          >
-            Case Studies
-          </a>
-          <a
-            href="#about-me"
-            className="p-2 font-mono text-[14px] text-white/65 transition hover:text-white"
-          >
-            About Me
-          </a>
-          <a
-            href="#experience"
-            className="p-2 font-mono text-[14px] text-white/65 transition hover:text-white"
-          >
-            Experience
-          </a>
-          <a
-            href="#get-in-touch"
-            className="p-2 font-mono text-[14px] text-white/65 transition hover:text-white"
-          >
-            Get In Touch
-          </a>
+          {links.map((link) => (
+            <a
+              key={link.name}
+              href={link.href}
+              className="p-2 font-mono text-[14px] text-white/65 transition hover:text-white"
+            >
+              {link.name}
+            </a>
+          ))}
         </nav>
+
+        {/* SOCIAL */}
         <div className="flex items-center gap-3 text-white/50">
           <span className="text-[14px] font-bold opacity-90">in</span>
-          <span className="text-[14px] font-bold opacity-90">
-            <FaWhatsapp />
-          </span>
-          <span className="text-[14px] font-bold opacity-90">
-            <FaInstagram />
-          </span>
+          <FaWhatsapp />
+          <FaInstagram />
         </div>
       </div>
 
-      {/* MOBILE */}
+      {/* ===== MOBILE ===== */}
       <div className="flex items-center justify-between px-4 py-4 text-white md:hidden">
-        <p className="font-bold tracking-[2px]">My Portofolio</p>
-        <HiMenu className="text-2xl opacity-80" />
+        <p className="font-bold tracking-[2px]">My Portfolio</p>
+
+        <button onClick={() => setOpen(!open)}>
+          {open ? (
+            <HiX className="text-2xl" />
+          ) : (
+            <HiMenu className="text-2xl" />
+          )}
+        </button>
       </div>
+
+      {/* ===== MOBILE MENU ===== */}
+      {open && (
+        <div className="md:hidden">
+          <div className="flex flex-col gap-4 border-t border-white/5 bg-black px-6 py-6">
+            {links.map((link) => (
+              <a
+                key={link.name}
+                href={link.href}
+                onClick={() => setOpen(false)}
+                className="
+                  font-mono text-sm
+                  text-white/70
+                  transition hover:text-white
+                "
+              >
+                {link.name}
+              </a>
+            ))}
+
+            <div className="mt-4 flex gap-4 text-white/50">
+              <FaWhatsapp />
+              <FaInstagram />
+            </div>
+          </div>
+        </div>
+      )}
     </header>
   );
 };
