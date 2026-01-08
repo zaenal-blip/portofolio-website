@@ -27,7 +27,7 @@ const data = {
       title: "Corporate Website Development with React",
       description:
         "Developed a responsive company profile website using React to present company information, services, and projects in a modern and structured way.",
-      thumbnail: "/power-bi.png",
+      thumbnail: "/company-profile.png",
       color: "bg-emerald-600",
       tag: "bg-emerald-100 text-emerald-600",
     },
