@@ -14,7 +14,7 @@ const Navbar = () => {
   ];
 
   return (
-    <header className="sticky top-0 z-30 bg-black/70 backdrop-blur border-b border-white/5">
+    <header className="sticky top-0 z-30 bg-black">
       {/* ===== DESKTOP ===== */}
       <div className="container mx-auto hidden items-center justify-between gap-5 py-4 md:flex">
         {/* BRAND */}
