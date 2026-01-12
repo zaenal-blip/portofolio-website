@@ -47,7 +47,7 @@ const GetInTouch = () => {
                 <FaLinkedin className="text-2xl" />
               </a>
               <a
-                href="https://web.whatsapp.com/"
+                href="https://wa.me/6285742291388"
                 target="_blank"
                 className="text-white/60 transition hover:text-white"
               >
