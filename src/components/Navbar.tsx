@@ -19,7 +19,7 @@ const Navbar = () => {
       <div className="container mx-auto hidden items-center justify-between gap-5 py-4 md:flex">
         {/* BRAND */}
         <div className="font-bold tracking-[2px] text-white">
-          My Portfolio
+          Arifin
         </div>
 
         {/* NAV LINKS */}
